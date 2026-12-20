@@ -1,138 +1,578 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luminino - Baby Tracker</title>
-    <meta name="description" content="Luminino ile bebeğinizin beslenme, uyku ve gelişim takibini kolayca yapın.">
-    
-    <style>
-        /* Modern ve Temiz Reset */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #FDFDFD;
-            color: #1F2937;
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LumiNino – Bebek Takip: uyku, beslenme, bez ve büyüme tek uygulamada</title>
+<meta name="description" content="LumiNino ile bebeğinin beslenme, uyku, bez, büyüme, aşı ve ilaç kayıtlarını tek dokunuşla tut. Günün özeti, ücretsiz grafikler, hatırlatmalar ve rahatlatıcı uyku sesleri. iOS ve Android.">
+<meta name="theme-color" content="#F6CC5E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
 
-        /* Ana Taşıyıcı */
-        .container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            text-align: center;
-        }
+<meta property="og:type" content="website">
+<meta property="og:title" content="LumiNino – Bebek Takip">
+<meta property="og:description" content="Bebeğinin günlük hayatını tek dokunuşla kaydet. Günün özeti, ücretsiz grafikler, hatırlatmalar ve uyku sesleri.">
+<meta property="og:image" content="https://luminino.com/logo.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary">
 
-        /* Logo Ayarları (Hafif yuvarlatılmış köşeler) */
-        .logo-container {
-            margin-bottom: 2rem;
-        }
-        .logo-container img {
-            width: 180px;
-            height: auto;
-            border-radius: 32px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-        }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "LumiNino – Bebek Takip",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "iOS, Android",
+  "description": "Bebek beslenme, uyku, bez, büyüme, aşı ve ilaç takibi; günün özeti, grafikler, hatırlatmalar ve uyku sesleri.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+  "downloadUrl": [
+    "https://apps.apple.com/app/6797647994",
+    "https://play.google.com/store/apps/details?id=com.luminino.app"
+  ]
+}
+</script>
 
-        /* Başlıklar */
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #111827;
-            margin-bottom: 1rem;
-            letter-spacing: -0.025em;
-        }
-        p.subtitle {
-            font-size: 1.125rem;
-            color: #4B5563;
-            max-width: 500px;
-            margin-bottom: 2.5rem;
-        }
+<style>
+  :root {
+    --bg: #FFFBF2;
+    --bg-2: #FFF4DB;
+    --card: #FFFFFF;
+    --ink: #1B2A21;
+    --muted: #5B6A60;
+    --line: rgba(27, 42, 33, .09);
+    --amber: #F6CC5E;
+    --amber-deep: #B97A00;
+    --green: #2A7B4C;
+    --green-dark: #1F6039;
+    --mint: #E3F3E8;
+    --night: #1E2150;
+    --shadow: 0 1px 2px rgba(27,42,33,.05), 0 12px 32px -12px rgba(27,42,33,.18);
+    --radius: 28px;
+    --max: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11160F;
+      --bg-2: #181F15;
+      --card: #1A211A;
+      --ink: #F3F5EF;
+      --muted: #A5B1A8;
+      --line: rgba(255,255,255,.09);
+      --mint: #1B2B20;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -14px rgba(0,0,0,.6);
+    }
+  }
 
-        /* Buton Grubu */
-        .store-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
 
-        /* Orman Yeşili (#2A7B4C) Primary Butonlar */
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background-color: #2A7B4C; /* Orman Yeşili */
-            color: #FFFFFF;
-            text-decoration: none;
-            padding: 14px 28px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 1.05rem;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 6px rgba(42, 123, 76, 0.25);
-            min-width: 200px;
-        }
+  /* ---------- Arka plan ışıkları ---------- */
+  .blobs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .blobs span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+  .blobs .b1 { width: 520px; height: 520px; background: var(--amber); top: -160px; right: -120px; }
+  .blobs .b2 { width: 460px; height: 460px; background: #BFE6CB; top: 360px; left: -200px; opacity: .45; }
+  .blobs .b3 { width: 420px; height: 420px; background: #FFD9B8; bottom: -120px; right: 10%; opacity: .35; }
+  @media (prefers-color-scheme: dark) { .blobs span { opacity: .16; } }
 
-        .btn:hover {
-            background-color: #20603A; /* Hover için daha koyu yeşil */
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(42, 123, 76, 0.3);
-        }
+  /* ---------- Gezinme ---------- */
+  header.nav {
+    position: sticky; top: 14px; z-index: 50;
+    width: min(var(--max), 100% - 28px); margin: 14px auto 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px 10px 16px;
+    background: color-mix(in srgb, var(--card) 72%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: -.02em; font-size: 1.1rem; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; }
+  .nav nav { display: flex; align-items: center; gap: 6px; }
+  .nav nav a.link { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; padding: 8px 14px; border-radius: 999px; transition: .2s; }
+  .nav nav a.link:hover { color: var(--ink); background: var(--line); }
+  @media (max-width: 760px) { .nav nav a.link { display: none; } }
 
-        /* Alt Bilgi */
-        footer {
-            padding: 2rem;
-            text-align: center;
-            color: #9CA3AF;
-            font-size: 0.875rem;
-        }
+  /* ---------- Düğmeler ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    text-decoration: none; font-weight: 700; font-size: 1rem;
+    padding: 13px 22px; border-radius: 16px;
+    background: var(--green); color: #fff;
+    box-shadow: 0 10px 24px -10px rgba(42,123,76,.65);
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(42,123,76,.7); }
+  .btn.small { padding: 9px 18px; border-radius: 999px; font-size: .92rem; }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .store { text-align: left; line-height: 1.15; padding: 12px 22px 12px 18px; min-width: 190px; justify-content: flex-start; }
+  .store small { display: block; font-size: .68rem; font-weight: 600; opacity: .85; letter-spacing: .02em; }
+  .store strong { display: block; font-size: 1.12rem; letter-spacing: -.01em; }
+  .btn.dark { background: #15191A; box-shadow: 0 10px 24px -10px rgba(0,0,0,.6); }
+  .btn.dark:hover { background: #000; }
+  @media (prefers-color-scheme: dark) {
+    .btn.dark { background: #F3F5EF; color: #11160F; }
+    .btn.dark:hover { background: #fff; }
+  }
 
-        /* İkonlar için basit CSS hileleri (Dışarıdan font yüklememek için) */
-        .icon {
-            font-size: 1.2rem;
-        }
-    </style>
+
+  /* ---------- Resmî mağaza rozetleri ---------- */
+  .badge { display: inline-flex; align-items: center; transition: transform .2s, filter .2s; border-radius: 12px; }
+  .badge img { display: block; height: 56px; width: auto; }
+  .badge.gp img { height: 75px; margin: -9.5px 0; }
+  .badge:hover { transform: translateY(-3px); filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); }
+  .cta { align-items: center; }
+  @media (max-width: 520px) { .badge img { height: 52px; } .badge.gp img { height: 70px; margin: -9px 0; } }
+
+  /* ---------- Hero ---------- */
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 64px 0 40px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px 7px 8px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+    font-weight: 700; font-size: .85rem; color: var(--muted);
+  }
+  .pill i { font-style: normal; background: var(--amber); color: #3B2A00; border-radius: 999px; padding: 2px 9px; font-size: .75rem; }
+  h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.04em; font-weight: 850; margin: 20px 0 18px; }
+  h1 mark { background: linear-gradient(transparent 62%, var(--amber) 62% 92%, transparent 92%); color: inherit; padding: 0 .08em; }
+  .lead { font-size: 1.16rem; color: var(--muted); max-width: 540px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0 22px; }
+  .checks { display: flex; gap: 8px 20px; flex-wrap: wrap; list-style: none; color: var(--muted); font-weight: 600; font-size: .92rem; }
+  .checks li::before { content: "✓"; color: var(--green); font-weight: 900; margin-right: 7px; }
+  @media (prefers-color-scheme: dark) { .checks li::before { color: #7BD39A; } }
+
+  /* ---------- Telefon maketi ---------- */
+  .stage { position: relative; display: grid; place-items: center; min-height: 600px; }
+  .stage::before { content: ""; position: absolute; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--amber), #F9E3A0 60%, transparent 70%); opacity: .85; filter: blur(2px); }
+  .phone {
+    position: relative; width: 292px; height: 596px; border-radius: 46px;
+    background: #14171A; padding: 11px;
+    box-shadow: 0 0 0 2px #2A2F33, 0 40px 70px -20px rgba(20,23,26,.55), 0 20px 30px -20px rgba(20,23,26,.5);
+    animation: float 6s ease-in-out infinite;
+    transform: rotate(-3deg);
+  }
+  .phone::after { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 84px; height: 24px; border-radius: 99px; background: #0a0c0d; z-index: 3; }
+  @keyframes float { 0%,100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-12px); } }
+  .screen { width: 100%; height: 100%; border-radius: 36px; background: #F7F8FA; overflow: hidden; padding: 46px 14px 14px; color: #212121; position: relative; }
+  .s-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .s-top b { font-size: 15px; letter-spacing: -.01em; }
+  .s-top span { font-size: 10.5px; color: #757575; }
+  .s-label { font-size: 10px; font-weight: 800; color: #757575; text-transform: uppercase; letter-spacing: .06em; margin: 12px 2px 7px; }
+  .q-row { display: flex; gap: 7px; overflow: hidden; }
+  .q { flex: none; width: 48px; text-align: center; font-size: 8.5px; font-weight: 700; color: #444; }
+  .q em { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; font-style: normal; font-size: 21px; margin-bottom: 4px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { font-size: 9.5px; font-weight: 700; padding: 6px 10px; border-radius: 99px; background: #fff; border: 1px solid #E8EAED; }
+  .chip.g { background: #E3F3E8; border-color: #cfe9d7; color: #1F6039; }
+  .snd { display: flex; gap: 6px; overflow: hidden; }
+  .snd div { flex: none; width: 64px; padding: 8px 4px; border-radius: 14px; text-align: center; font-size: 8.5px; font-weight: 700; color: #fff; }
+  .snd div b { display: grid; place-items: center; width: 24px; height: 24px; margin: 0 auto 4px; border-radius: 50%; background: rgba(255,255,255,.28); font-size: 10px; }
+  .sum { background: #fff; border-radius: 18px; padding: 11px 12px; border: 1px solid #ECEEF1; box-shadow: 0 6px 16px -10px rgba(0,0,0,.25); }
+  .sum-h { display: flex; justify-content: space-between; align-items: center; }
+  .sum-h b { font-size: 12.5px; }
+  .sum-h span { font-size: 9px; font-weight: 800; color: #1F6039; background: #E3F3E8; padding: 4px 9px; border-radius: 99px; }
+  .sum-n { font-size: 26px; font-weight: 850; letter-spacing: -.03em; line-height: 1.05; margin: 5px 0 2px; }
+  .sum-n small { font-size: 11px; font-weight: 700; color: #757575; letter-spacing: 0; }
+  .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { font-size: 9px; font-weight: 700; padding: 4px 8px; border-radius: 99px; }
+  .toast { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: calc(100% - 28px); background: #fff; border-radius: 18px; padding: 10px 12px; display: flex; gap: 9px; align-items: center; box-shadow: 0 16px 30px -12px rgba(0,0,0,.35); border: 1px solid #ECEEF1; }
+  .toast em { font-style: normal; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: #E3F3E8; font-size: 15px; }
+  .toast b { display: block; font-size: 10.5px; line-height: 1.2; }
+  .toast span { font-size: 9px; color: #757575; }
+
+  .float-card {
+    position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px 16px;
+    box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: .88rem; z-index: 4;
+  }
+  .float-card em { font-style: normal; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; font-size: 19px; }
+  .float-card small { display: block; font-weight: 600; color: var(--muted); font-size: .76rem; }
+  .fc1 { left: -34px; top: 34px; animation: bob 5s ease-in-out infinite; }
+  .fc2 { right: -30px; bottom: 56px; animation: bob 6s ease-in-out -2s infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+  /* ---------- Bölümler ---------- */
+  section { padding: 84px 0 0; }
+  .eyebrow { font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--amber-deep); }
+  h2 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.035em; line-height: 1.08; font-weight: 850; margin: 10px 0 14px; }
+  .sub { color: var(--muted); font-size: 1.1rem; max-width: 600px; }
+  .head { margin-bottom: 38px; }
+
+  /* ---------- Bento ---------- */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .tile {
+    position: relative; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; box-shadow: var(--shadow);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .tile:hover { transform: translateY(-4px); }
+  .tile h3 { font-size: 1.28rem; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 8px; }
+  .tile p { color: var(--muted); font-size: .98rem; max-width: 420px; }
+  .t-a { grid-column: span 4; }
+  .t-b { grid-column: span 2; grid-row: span 2; background: linear-gradient(165deg, #2B2F7A, var(--night) 60%, #14163A); color: #fff; border-color: transparent; }
+  .t-b p { color: #C3C7F2; }
+  .t-c { grid-column: span 2; }
+  .t-d { grid-column: span 2; }
+  .t-e { grid-column: span 2; }
+  .t-f { grid-column: span 6; display: grid; grid-template-columns: 1fr 1.1fr; gap: 26px; align-items: center; background: linear-gradient(120deg, var(--mint), var(--card)); }
+  .viz { margin-top: 20px; }
+
+  .oneTap { display: flex; gap: 10px; flex-wrap: wrap; }
+  .oneTap span { padding: 11px 16px; border-radius: 14px; font-weight: 700; font-size: .92rem; background: var(--bg-2); border: 1px solid var(--line); }
+  .oneTap span.go { background: var(--green); color: #fff; border-color: transparent; }
+  .undo { margin-top: 12px; display: inline-flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 14px; background: #15191A; color: #fff; font-size: .85rem; font-weight: 600; }
+  .undo b { color: var(--amber); }
+  @media (prefers-color-scheme: dark) { .undo { background: #0b0e0b; } }
+
+  .sounds { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 22px; }
+  .sbtn {
+    display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 16px; cursor: pointer;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); color: #fff; font: inherit; font-weight: 700; font-size: .88rem; text-align: left;
+    transition: .2s;
+  }
+  .sbtn:hover { background: rgba(255,255,255,.18); }
+  .sbtn .ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 13px; background: var(--c); flex: none; }
+  .sbtn.on { background: rgba(255,255,255,.95); color: #1E2150; }
+  .bars { display: none; margin-left: auto; align-items: flex-end; gap: 2px; height: 14px; }
+  .bars i { width: 3px; border-radius: 2px; background: currentColor; animation: eq 0.9s ease-in-out infinite; }
+  .bars i:nth-child(2) { animation-delay: -.3s; } .bars i:nth-child(3) { animation-delay: -.6s; }
+  .sbtn.on .bars { display: flex; }
+  @keyframes eq { 0%,100% { height: 4px; } 50% { height: 14px; } }
+  .lock { margin-top: 18px; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); font-size: .82rem; color: #C3C7F2; }
+  .lock img { width: 34px; height: 34px; border-radius: 9px; }
+  .lock b { color: #fff; display: block; font-size: .88rem; }
+
+  .stream { list-style: none; margin-top: 18px; position: relative; padding-left: 22px; }
+  .stream::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; border-left: 2px dotted var(--line); }
+  .stream li { position: relative; display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; font-weight: 600; padding: 5px 0; }
+  .stream li::before { content: ""; position: absolute; left: -22px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 20%, transparent); }
+  .stream time { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .chart { display: flex; align-items: flex-end; gap: 7px; height: 92px; margin-top: 20px; }
+  .chart i { flex: 1; border-radius: 8px 8px 4px 4px; background: linear-gradient(var(--amber), #F0B73C); height: var(--h); transform-origin: bottom; }
+  .chart i:nth-child(even) { background: linear-gradient(#8FD3A6, #4FAE72); }
+  .reveal.in .chart i { animation: grow .8s cubic-bezier(.2,.8,.2,1) both; }
+  .reveal.in .chart i:nth-child(2) { animation-delay: .05s; } .reveal.in .chart i:nth-child(3) { animation-delay: .1s; } .reveal.in .chart i:nth-child(4) { animation-delay: .15s; }
+  .reveal.in .chart i:nth-child(5) { animation-delay: .2s; } .reveal.in .chart i:nth-child(6) { animation-delay: .25s; } .reveal.in .chart i:nth-child(7) { animation-delay: .3s; }
+  @keyframes grow { from { transform: scaleY(.1); } }
+  .legend { margin-top: 8px; font-size: .78rem; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+
+  .notif { display: grid; gap: 9px; margin-top: 18px; }
+  .notif div { display: flex; gap: 11px; align-items: center; padding: 10px 12px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); font-size: .86rem; font-weight: 600; line-height: 1.3; }
+  .notif em { font-style: normal; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--card); font-size: 16px; flex: none; }
+  .notif small { display: block; color: var(--muted); font-weight: 600; font-size: .75rem; }
+
+  .grid10 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .grid10 div { text-align: center; font-size: .72rem; font-weight: 700; color: var(--muted); }
+  .grid10 em { display: grid; place-items: center; aspect-ratio: 1; border-radius: 18px; font-style: normal; font-size: 1.5rem; margin-bottom: 5px; }
+
+  /* ---------- Nasıl çalışır ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  .step { padding: 26px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--amber); color: #3B2A00; font-weight: 900; margin-bottom: 16px; }
+  .step h3 { font-size: 1.15rem; margin-bottom: 6px; letter-spacing: -.02em; }
+  .step p { color: var(--muted); }
+
+  /* ---------- SSS ---------- */
+  .faq { display: grid; gap: 12px; max-width: 800px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px; box-shadow: var(--shadow); }
+  summary { cursor: pointer; font-weight: 750; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--amber-deep); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin-top: 10px; }
+
+  /* ---------- Son çağrı ---------- */
+  .final {
+    margin-top: 90px; border-radius: 40px; padding: 60px 28px; text-align: center; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #FFE9A8, transparent 50%), radial-gradient(circle at 85% 80%, #C9EBD5, transparent 50%), var(--amber);
+    color: #2B2100;
+  }
+  .final h2 { margin-top: 0; }
+  .final p { max-width: 520px; margin: 0 auto 28px; color: #4B3D12; font-size: 1.1rem; }
+  .final .cta { justify-content: center; margin: 0; }
+  .final > img { width: 84px; height: 84px; border-radius: 24px; margin: 0 auto 20px; box-shadow: 0 16px 30px -14px rgba(0,0,0,.4); }
+
+  footer { padding: 44px 0 40px; color: var(--muted); font-size: .9rem; }
+  footer .row { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: center; }
+  footer nav { display: flex; gap: 20px; }
+  footer nav a { text-decoration: none; font-weight: 600; }
+  footer nav a:hover { color: var(--ink); }
+  footer .note { margin-top: 16px; font-size: .8rem; opacity: .85; max-width: 760px; }
+
+  /* ---------- Görünür olma animasyonu ---------- */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Mobil ---------- */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; padding-top: 36px; gap: 20px; text-align: left; }
+    .stage { min-height: 560px; }
+    .fc1 { left: 0; } .fc2 { right: 0; }
+    .t-a, .t-c, .t-d, .t-e, .t-f { grid-column: span 6; }
+    .t-b { grid-column: span 6; grid-row: auto; }
+    .t-f { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .wrap { width: calc(100% - 32px); }
+    .store { min-width: 0; flex: 1 1 100%; }
+    .tile { padding: 22px; }
+    .stage::before { width: 340px; height: 340px; }
+    .fc1, .fc2 { display: none; }
+    .grid10 { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .phone { transform: rotate(-2deg) scale(.94); }
+    @keyframes float { 0%,100% { transform: rotate(-2deg) scale(.94) translateY(0); } 50% { transform: rotate(-2deg) scale(.94) translateY(-10px); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- Logo (URL doğrudan GitHub dosya adıyla aynı olmalı) -->
-        <div class="logo-container">
-            <img src="logo.png" alt="Luminino Logo">
-        </div>
+<div class="blobs" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
 
-        <h1>Luminino</h1>
-        <p class="subtitle">
-            Bebeğinizin beslenme, uyku, alt değiştirme ve gelişim süreçlerini tek bir yerden, güvenle takip edin.
-        </p>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="LumiNino ana sayfa"><img src="logo.png" alt="" width="34" height="34">LumiNino</a>
+  <nav>
+    <a class="link" href="#ozellikler">Özellikler</a>
+    <a class="link" href="#nasil">Nasıl çalışır</a>
+    <a class="link" href="#sss">SSS</a>
+    <a class="btn small" href="#indir">İndir</a>
+  </nav>
+</header>
 
-        <!-- Market Butonları -->
-        <div class="store-buttons">
-            <!-- App Store Linki (İleride buraya gerçek linki koyacaksın) -->
-            <a href="#" class="btn">
-                <span class="icon"></span> App Store'dan İndir
-            </a>
-            
-            <!-- Google Play Linki (İleride buraya gerçek linki koyacaksın) -->
-            <a href="#" class="btn">
-                <span class="icon">▶</span> Google Play'den Al
-            </a>
-        </div>
+<main id="top">
+  <!-- ===================== HERO ===================== -->
+  <div class="wrap hero">
+    <div>
+      <span class="pill"><i>Yeni</i> Uyku sesleri ve akıllı hatırlatmalar</span>
+      <h1>Bebeğinin bir günü, <mark>tek dokunuşla</mark> kayıt altında.</h1>
+      <p class="lead">Beslenme, uyku, bez, büyüme, aşı… Hepsini saniyeler içinde kaydet, gün sonunda özetini gör. Bebeğin uyurken de yanında: rahatlatıcı sesler ekran kilitliyken bile çalmaya devam eder.</p>
+
+      <div class="cta" id="indir">
+        <a class="badge" href="https://apps.apple.com/app/6797647994" target="_blank" rel="noopener" aria-label="LumiNino'yu App Store'dan indir"><img src="app-store-badge.svg" alt="App Store'dan indir" width="212" height="56"></a>
+        <a class="badge gp" href="https://play.google.com/store/apps/details?id=com.luminino.app" target="_blank" rel="noopener" aria-label="LumiNino'yu Google Play'den indir"><img src="google-play-badge.png" alt="Google Play'den alın" width="194" height="75"></a>
+      </div>
+      <ul class="checks">
+        <li>Ücretsiz başla</li>
+        <li>Üyelik gerekmez</li>
+        <li>Türkçe · English · Deutsch · Español</li>
+      </ul>
     </div>
 
-    <footer>
-        &copy; 2026 Luminino. Tüm hakları saklıdır.
-    </footer>
+    <div class="stage" aria-hidden="true">
+      <div class="float-card fc1"><em style="background:#E8F0FF">🍼</em><div>Beslenme kaydedildi<small>120 ml · 14:05</small></div></div>
+      <div class="float-card fc2"><em style="background:#EEE9FF">🌙</em><div>İyi uykular!<small>Uyku sesi çalıyor</small></div></div>
 
+      <div class="phone">
+        <div class="screen">
+          <div class="s-top"><b>Bugün</b><span>Pzt, 15 Ara</span></div>
+
+          <div class="s-label">Hızlı erişim</div>
+          <div class="q-row">
+            <div class="q"><em style="background:#E3F0FF">💧</em>Beslenme</div>
+            <div class="q"><em style="background:#E6E8FA">🌙</em>Uyku</div>
+            <div class="q"><em style="background:#FFEBD6">👶</em>Bez</div>
+            <div class="q"><em style="background:#D9F2EE">📏</em>Büyüme</div>
+            <div class="q"><em style="background:#D8F3F8">🛁</em>Banyo</div>
+            <div class="q"><em style="background:#FFE0E0">💉</em>Aşı</div>
+          </div>
+          <div class="chips">
+            <span class="chip g">Islak bez</span>
+            <span class="chip g">Kirli bez</span>
+            <span class="chip">Tekrarla · 120 ml</span>
+          </div>
+
+          <div class="s-label">Uyku sesleri</div>
+          <div class="snd">
+            <div style="background:#E86AA6"><b>▶</b>Pış pış</div>
+            <div style="background:#8A6BE0"><b>▶</b>Konuşma</div>
+            <div style="background:#3E9BE0"><b>▶</b>Su</div>
+            <div style="background:#26A69A"><b>▶</b>Süpürge</div>
+          </div>
+
+          <div class="s-label">Günün özeti</div>
+          <div class="sum">
+            <div class="sum-h"><b>Bugün</b><span>Tümünü gör →</span></div>
+            <div class="sum-n">9 <small>kayıt</small></div>
+            <div class="tags">
+              <span class="tag" style="background:#E3F0FF;color:#1459A8">Beslenme 4</span>
+              <span class="tag" style="background:#E6E8FA;color:#3340A0">Uyku 2</span>
+              <span class="tag" style="background:#FFEBD6;color:#A85A10">Bez 3</span>
+            </div>
+          </div>
+
+          <div class="toast"><em>✓</em><div><b>Kaydedildi</b><span>Islak bez eklendi · Geri al</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ÖZELLİKLER ===================== -->
+  <section id="ozellikler" class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Özellikler</div>
+      <h2>Yorgun bir gecede bile<br>kullanabileceğin kadar kolay.</h2>
+      <p class="sub">Bir elinde bebek, diğerinde telefon. LumiNino tam bu an için tasarlandı.</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile t-a reveal">
+        <h3>Tek dokunuşla kayıt</h3>
+        <p>Islak bez, kirli bez ya da son beslenmeyi tekrarla. Formla uğraşma, bir dokun ve bitir. Yanlışlıkla bastıysan "Geri al" ile hemen sil.</p>
+        <div class="viz">
+          <div class="oneTap"><span class="go">💧 Islak bez</span><span class="go">💩 Kirli bez</span><span>🍼 Tekrarla · Biberon 120 ml</span></div>
+          <div class="undo">✓ Kayıt eklendi <b>Geri al</b></div>
+        </div>
+      </article>
+
+      <article class="tile t-b reveal">
+        <h3>Bebeğin için uyku sesleri</h3>
+        <p>Pış pış, konuşma, su, süpürge, çamaşır makinesi ve yağmur. Başka uygulamaya geçsen ya da ekranı kilitlesen bile çalmaya devam eder.</p>
+        <div class="sounds" id="sounds">
+          <button class="sbtn" style="--c:#E86AA6"><span class="ic">▶</span>Pış pış<span class="bars"><i></i><i></i><i></i></span></button>
+          <button class="sbtn" style="--c:#8A6BE0"><span class="ic">▶</span>Konuşma<span class="bars"><i></i><i></i><i></i></span></button>
+          <button class="sbtn" style="--c:#3E9BE0"><span class="ic">▶</span>Su sesi<span class="bars"><i></i><i></i><i></i></span></button>
+          <button class="sbtn" style="--c:#26A69A"><span class="ic">▶</span>Süpürge<span class="bars"><i></i><i></i><i></i></span></button>
+          <button class="sbtn" style="--c:#F2A03D"><span class="ic">▶</span>Çamaşır<span class="bars"><i></i><i></i><i></i></span></button>
+          <button class="sbtn" style="--c:#5C7CFA"><span class="ic">▶</span>Yağmur<span class="bars"><i></i><i></i><i></i></span></button>
+        </div>
+        <div class="lock"><img src="logo.png" alt=""><div><b>Kilit ekranından kontrol</b>Oynat, duraklat, önceki ve sonraki ses.</div></div>
+      </article>
+
+      <article class="tile t-c reveal">
+        <h3>Günün özeti</h3>
+        <p>Bugün hangi aktivite kaç kez girilmiş, tek kartta gör. Dokununca gün saat saat akar.</p>
+        <ul class="stream">
+          <li style="--c:#3E7BE0"><span>Beslenme · 120 ml</span><time>14:05</time></li>
+          <li style="--c:#F2A03D"><span>Bez · ıslak</span><time>12:40</time></li>
+          <li style="--c:#4A4FD0"><span>Uyku · 1 sa 20 dk</span><time>10:15</time></li>
+        </ul>
+      </article>
+
+      <article class="tile t-d reveal">
+        <h3>Ücretsiz grafikler</h3>
+        <p>Uyku, beslenme ve büyüme eğilimlerini ay ay takip et.</p>
+        <div class="chart" aria-hidden="true"><i style="--h:48%"></i><i style="--h:72%"></i><i style="--h:56%"></i><i style="--h:88%"></i><i style="--h:64%"></i><i style="--h:80%"></i><i style="--h:96%"></i></div>
+        <div class="legend"><span>Pzt</span><span>Paz</span></div>
+      </article>
+
+      <article class="tile t-e reveal">
+        <h3>Akıllı hatırlatmalar</h3>
+        <p>Beslenme, vitamin, uyku ve günlük notu için, istediğin saatte.</p>
+        <div class="notif">
+          <div><em>🍼</em><span>Son beslenmeden 3 saat geçti<small>Beslenme hatırlatması</small></span></div>
+          <div><em>💊</em><span>Vitamin zamanı<small>Her gün 10:00</small></span></div>
+        </div>
+      </article>
+
+      <article class="tile t-f reveal">
+        <div>
+          <h3>Her şey bir arada: 10 aktivite</h3>
+          <p>Beslenme, uyku, bez, büyüme, banyo, aşı, doktor, ateş, ilaç ve günlük. Hepsi ana ekranda, yana kaydırarak ulaşabileceğin hızlı erişim satırında.</p>
+        </div>
+        <div class="grid10" aria-hidden="true">
+          <div><em style="background:#E3F0FF">💧</em>Beslenme</div>
+          <div><em style="background:#E6E8FA">🌙</em>Uyku</div>
+          <div><em style="background:#FFEBD6">👶</em>Bez</div>
+          <div><em style="background:#D9F2EE">📏</em>Büyüme</div>
+          <div><em style="background:#D8F3F8">🛁</em>Banyo</div>
+          <div><em style="background:#FFE0E0">💉</em>Aşı</div>
+          <div><em style="background:#FFD9D9">🩺</em>Doktor</div>
+          <div><em style="background:#FFE3D6">🌡️</em>Ateş</div>
+          <div><em style="background:#FFDCEB">💊</em>İlaç</div>
+          <div><em style="background:#EADFD8">📖</em>Günlük</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== NASIL ===================== -->
+  <section id="nasil" class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Nasıl çalışır</div>
+      <h2>Üç adımda başla.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>İndir ve aç</h3><p>Üyelik gerekmez. Bebeğinin adını ve doğum tarihini ekle, hemen kayıt girmeye başla.</p></div>
+      <div class="step reveal"><h3>Tek dokunuşla kaydet</h3><p>Hızlı erişim satırından ya da tek dokunuşlu düğmelerden gün boyu kayıtlarını gir.</p></div>
+      <div class="step reveal"><h3>Gün sonunda özete bak</h3><p>Günün özeti ve grafiklerle bebeğinin düzenini gör, doktora giderken elinde net veri olsun.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== SSS ===================== -->
+  <section id="sss" class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Sık sorulanlar</div>
+      <h2>Aklına takılanlar.</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>LumiNino ücretsiz mi?</summary><p>Evet, temel özelliklerin ve aylık grafiklerin tamamı ücretsiz. Birden fazla bebek takibi gibi ek özellikler için isteğe bağlı premium üyelik var.</p></details>
+      <details><summary>Hesap açmam gerekiyor mu?</summary><p>Hayır. Üyeliksiz başlayabilir, istersen daha sonra Google, Apple ya da e-posta ile hesabına bağlayabilirsin. Kayıtların kaybolmaz.</p></details>
+      <details><summary>Uyku sesleri ekran kilitliyken çalar mı?</summary><p>Evet. Ses arka planda çalmaya devam eder ve kilit ekranından oynatıp duraklatabilir, önceki ya da sonraki sese geçebilirsin.</p></details>
+      <details><summary>Hangi dilleri destekliyor?</summary><p>Türkçe, İngilizce, Almanca ve İspanyolca.</p></details>
+      <details><summary>iPhone ve Android'de çalışıyor mu?</summary><p>Evet, App Store ve Google Play'den indirebilirsin.</p></details>
+    </div>
+  </section>
+
+  <!-- ===================== SON ÇAĞRI ===================== -->
+  <div class="wrap">
+    <div class="final reveal">
+      <img src="logo.png" alt="LumiNino logosu" width="84" height="84">
+      <h2>Bebeğinin ilk günlerini<br>kaçırma, kaydet.</h2>
+      <p>Hemen ücretsiz dene. Üyelik yok, karmaşa yok.</p>
+      <div class="cta">
+        <a class="badge" href="https://apps.apple.com/app/6797647994" target="_blank" rel="noopener" aria-label="LumiNino'yu App Store'dan indir"><img src="app-store-badge.svg" alt="App Store'dan indir" width="212" height="56"></a>
+        <a class="badge gp" href="https://play.google.com/store/apps/details?id=com.luminino.app" target="_blank" rel="noopener" aria-label="LumiNino'yu Google Play'den indir"><img src="google-play-badge.png" alt="Google Play'den alın" width="194" height="75"></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>© <span id="year">2026</span> LumiNino. Tüm hakları saklıdır.</div>
+      <nav>
+        <a href="privacy.html">Gizlilik Politikası</a>
+        <a href="terms.html">Kullanım Koşulları</a>
+      </nav>
+    </div>
+    <p class="note">LumiNino bir takip ve not alma aracıdır; tıbbi tavsiye, teşhis ya da tedavi yerine geçmez. Bebeğinin sağlığıyla ilgili kararlar için doktoruna danış. App Store, Apple Inc.; Google Play ise Google LLC şirketinin ticari markasıdır.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Görününce belir
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Ses düğmeleri: sadece görsel demo, aynı anda tek ses "çalıyor"
+  const btns = [...document.querySelectorAll('.sbtn')];
+  btns.forEach(b => b.addEventListener('click', () => {
+    const wasOn = b.classList.contains('on');
+    btns.forEach(x => { x.classList.remove('on'); x.querySelector('.ic').textContent = '▶'; });
+    if (!wasOn) { b.classList.add('on'); b.querySelector('.ic').textContent = '❚❚'; }
+  }));
+</script>
 </body>
 </html>
